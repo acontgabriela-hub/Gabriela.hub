@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@gabrielasilva.hub — Guia HUB & Links</title>
+  <style>
+    :root {
+      --bg-page: #f5f7f6;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3f0;
+      --text-main: #18201c;
+      --text-muted: #4b5a52;
+      --border: #d8e2dc;
+      --hub-green: #15803d;
+      --hub-green-dark: #166534;
+      --hub-green-light: #e6f4ea;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(24, 32, 28, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .avatar-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--hub-green);
+      background: var(--bg-soft);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .handle {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bio {
+      margin: 8px auto 18px;
+      max-width: 540px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    @media (min-width: 540px) {
+      .quick-links {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--hub-green);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-link.primary {
+      background: var(--hub-green);
+      color: #ffffff;
+    }
+
+    .btn-link.primary:hover {
+      background: var(--hub-green-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-link.secondary {
+      background: var(--bg-card);
+      color: var(--hub-green-dark);
+    }
+
+    .btn-link.secondary:hover {
+      background: var(--hub-green-light);
+      transform: translateY(-1px);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--hub-green);
+      color: #ffffff;
+      border-color: var(--hub-green);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--hub-green-dark);
+    }
+
+    .card h3 {
+      margin: 16px 0 8px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .card ul, .card ol {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .alert-box {
+      background: var(--hub-green-light);
+      border-left: 4px solid var(--hub-green);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.93rem;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-page);
+    }
+
+    details[open] {
+      background: #ffffff;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--hub-green-dark);
+      font-size: 0.98rem;
+    }
+
+    .device-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 540px) {
+      .device-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .device-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--bg-page);
+      font-size: 0.86rem;
+    }
+
+    .device-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--hub-green-dark);
+      font-size: 0.92rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="profile-card">
+      <div class="avatar-wrap">
+        <img src="file_00000000019c820e957e7809bff88ace.png" alt="Gabriela Silva — @gabrielasilva.hub" />
+      </div>
+      <h1 class="handle">@gabrielasilva.hub</h1>
+      <p class="bio">
+        Orientação independente para cadastro, verificação e gravação na HUB (Minute e HUB Capture) com ajuda humanizada.
+      </p>
+
+      <div class="quick-links">
+        <a class="btn-link primary" href="https://app.hub.xyz/r/GABIAB" target="_blank" rel="noopener noreferrer">
+          <span>Cadastre-se na HUB</span>
+          <span>↗</span>
+        </a>
+        <a class="btn-link secondary" href="https://chat.whatsapp.com/BnZoYA8T2VA5RRxzXiuq3b?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+          <span>Grupo de Suporte (WhatsApp)</span>
+          <span>↗</span>
+        </a>
+        <a class="btn-link secondary" href="https://apps.apple.com/us/app/minute-data/id6760918280" target="_blank" rel="noopener noreferrer">
+          <span>App Minute (iPhone / App Store)</span>
+          <span>↗</span>
+        </a>
+        <a class="btn-link secondary" href="https://play.google.com/store/apps/details?id=com.bakerdata.minute" target="_blank" rel="noopener noreferrer">
+          <span>App Minute (Android / Google Play)</span>
+          <span>↗</span>
+        </a>
+        <a class="btn-link secondary" href="https://s.shopee.com.br/1W1FPCJ1Ne" target="_blank" rel="noopener noreferrer">
+          <span>Indicação na Shopee</span>
+          <span>↗</span>
+        </a>
+        <a class="btn-link secondary" href="https://www.instagram.com/gabrielasilva.hub?gwpx=MWM2MThibDJnbzMxeQ==" target="_blank" rel="noopener noreferrer">
+          <span>Instagram @gabrielasilva.hub</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Seções do guia">
+      <button class="tab-btn active" type="button" data-tab="inicio">Regras &amp; Início</button>
+      <button class="tab-btn" type="button" data-tab="passos">Passo a Passo</button>
+      <button class="tab-btn" type="button" data-tab="modalidades">Minute &amp; Capture</button>
+    </nav>
+
+    <section id="tab-inicio" class="panel active">
+      <div class="card">
+        <h2>Leia antes de se inscrever</h2>
+        <div class="alert-box">
+          <strong>O cadastro é totalmente gratuito!</strong> Não é necessário pagar nada para gravar na HUB e receber os seus pagamentos. Qualquer pessoa que fale algo diferente disso pode estar tentando aplicar golpe ou se aproveitar da situação para ganho próprio.
+        </div>
+        <p>
+          Você pode contribuir para o treinamento de inteligência artificial gravando tarefas do seu dia a dia, como cozinhar, organizar a casa, limpar e realizar outras atividades comuns. Também existem oportunidades para tarefas profissionais, como serviços de limpeza, manicure, mecânica, hotelaria, construção, encanamento e outras áreas, conforme a disponibilidade da plataforma.
+        </p>
+        <ul>
+          <li><strong>Não precisa postar vídeos nas redes sociais:</strong> as gravações são enviadas pela plataforma, seguindo as regras da HUB.</li>
+          <li><strong>Você recebe pelas tarefas aprovadas:</strong> os pagamentos dependem da modalidade, dos requisitos e da análise das gravações.</li>
+          <li><strong>Não é necessário comprar equipamento para fazer o cadastro:</strong> em modalidades elegíveis, a HUB pode oferecer um suporte de cabeça gratuito, sujeito à disponibilidade e à fila de espera. Também há opções de compra por conta própria caso tenha pressa para começar.</li>
+          <li><strong>Existem duas modalidades de gravação:</strong> Minute, que exige modelos específicos de celular, e HUB Capture, onde qualquer celular é compatível.</li>
+          <li><strong>Você terá suporte:</strong> use o grupo de orientação para tirar dúvidas com pessoas humanas — treinamos robôs, mas aqui a ajuda é humanizada.</li>
+        </ul>
+
+        <h3>Quem pode participar?</h3>
+        <ul>
+          <li>Ter <strong>18 anos ou mais</strong>.</li>
+          <li>Residir na <strong>América Latina</strong>, respeitando a disponibilidade da HUB em sua região.</li>
+          <li><strong>Não utilizar VPN</strong> para acessar ou realizar tarefas.</li>
+          <li>Concordar em utilizar o <strong>suporte de cabeça</strong> para realizar as gravações de forma correta.</li>
+          <li>Ter <strong>conta bancária em seu próprio nome</strong> para os recebimentos, conforme as regras da plataforma.</li>
+        </ul>
+        <p>
+          <strong>Importante:</strong> você não precisa estar na lista de celulares do Minute para se cadastrar. Se o seu aparelho não estiver nela, confira as condições de uso do HUB Capture.
+        </p>
+        <p>
+          <strong>Transparência:</strong> este é um guia independente de orientação. A aprovação de tarefas, a elegibilidade, o envio de equipamentos e os pagamentos seguem as regras da HUB.
+        </p>
+      </div>
+    </section>
+
+    <section id="tab-passos" class="panel">
+      <div class="card">
+        <h2>Passo a passo completo na HUB</h2>
+
+        <details open>
+          <summary>Passo 1 — Crie sua conta na HUB</summary>
+          <ol>
+            <li>Acesse o link de convite da HUB.</li>
+            <li>Na tela inicial, toque em <strong>Explorar o Hub</strong> e depois em <strong>Entrar</strong>.</li>
+            <li>Escolha como entrar (por exemplo, <strong>Entrar com Google</strong> e selecione uma conta).</li>
+            <li>Na tela de criação da conta, leia a autorização para o treinamento de IA e, se concordar, marque a caixa correspondente e toque em <strong>Criar conta</strong>.</li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Passo 2 — Verifique sua identidade</summary>
+          <ol>
+            <li>Na página inicial da HUB, toque no seu perfil e entre em <strong>Configurações</strong>.</li>
+            <li>Acesse a aba <strong>Verificação</strong> e toque em <strong>Iniciar verificação</strong>.</li>
+            <li>Leia os termos exibidos pela parceira de verificação. Se estiver de acordo, aceite para continuar.</li>
+            <li>Siga a <strong>verificação facial</strong> indicada na tela. Mantenha seu rosto visível e em local iluminado.</li>
+            <li>Aguarde a análise da plataforma. Caso solicite documento ou uma nova captura, siga as instruções apresentadas.</li>
+          </ol>
+          <p>
+            <strong>Privacidade:</strong> a verificação ocorre no ambiente da HUB e de seu provedor de identidade. Não envie seus documentos ou fotos pessoais para grupos de mensagens.
+          </p>
+        </details>
+
+        <details>
+          <summary>Passo 3 — Qual aplicativo você vai usar?</summary>
+          <p>
+            Confira a lista de celulares compatíveis com o Minute. Se o seu modelo estiver na lista, continue pela configuração do Minute. Se não estiver, siga diretamente para o HUB Capture e confira os requisitos do aplicativo.
+          </p>
+          <ul>
+            <li><strong>Caminho A — Minute:</strong> exige um dos aparelhos da lista específica e inclui a solicitação do Starter Kit.</li>
+            <li><strong>Caminho B — HUB Capture:</strong> alternativa de compatibilidade mais ampla. Não é necessário criar uma nova conta da HUB: use o mesmo login do Passo 1. Consulte os requisitos de instalação e disponibilidade no seu aparelho.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Passo 4 — Configure seu acesso ao Minute</summary>
+          <ol>
+            <li>Na página inicial da HUB, toque no <strong>menu</strong> e depois em <strong>Como funciona</strong>.</li>
+            <li>Role até a seção de configuração e clique em <strong>Configurar o Minute</strong>.</li>
+            <li>Se for solicitado, toque em <strong>Ver se posso participar</strong> e complete as verificações de elegibilidade apresentadas.</li>
+            <li>Toque em <strong>Criar meu ID único</strong> e aguarde a HUB preparar seu acesso.</li>
+            <li>Na mensagem <strong>Seu login do Minute está pronto</strong>, copie o e-mail e a senha exclusivos gerados para o aplicativo.</li>
+          </ol>
+          <p>
+            <strong>Atenção:</strong> o login do Minute é diferente do login usado no site da HUB. Guarde e-mail e senha em segurança e nunca os compartilhe.
+          </p>
+        </details>
+
+        <details>
+          <summary>Passo 5 — Instale e entre no Minute</summary>
+          <ol>
+            <li>Na HUB, ainda na página <strong>Como funciona</strong>, role até <strong>Baixe o app</strong> e escolha a loja do seu celular.</li>
+            <li>Instale e abra o aplicativo Minute.</li>
+            <li>Na tela de login, digite o e-mail e a senha criados pela HUB no Passo 4.</li>
+            <li>Toque em <strong>Entrar</strong> e siga as orientações disponíveis no aplicativo antes de iniciar as gravações.</li>
+          </ol>
+          <p>
+            <strong>Pronto!</strong> A configuração inicial está concluída. A disponibilidade de tarefas e os pagamentos dependem das regras e da aprovação da plataforma.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section id="tab-modalidades" class="panel">
+      <div class="card">
+        <h2>Modelos compatíveis com o Minute</h2>
+        <p><strong>Atenção! Nem todo celular é compatível.</strong> Confira se o seu aparelho atende aos requisitos do aplicativo.</p>
+
+        <div class="device-grid">
+          <div class="device-box">
+            <strong>iPhone (iOS)</strong>
+            iPhone 12 / 12 Mini / 12 Pro / 12 Pro Max<br />
+            iPhone 13 / 13 Mini / 13 Pro / 13 Pro Max<br />
+            iPhone 14 / 14 Plus / 14 Pro / 14 Pro Max<br />
+            iPhone 15 / 15 Plus / 15 Pro / 15 Pro Max<br />
+            iPhone 16 / 16 Plus / 16 Pro / 16 Pro Max<br />
+            iPhone 17 / 17 Plus / 17 Pro / 17 Pro Max
+          </div>
+
+          <div class="device-box">
+            <strong>Google Pixel (Android)</strong>
+            Pixel 6 / 6 Pro / 6a<br />
+            Pixel 7 / 7 Pro / 7a<br />
+            Pixel 8 / 8 Pro / 8a<br />
+            Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold<br />
+            Pixel Fold
+          </div>
+
+          <div class="device-box">
+            <strong>Samsung Galaxy S (Android)</strong>
+            S21 / S21+ / S21 Ultra<br />
+            S22 / S22+ / S22 Ultra<br />
+            S23 / S23+ / S23 Ultra<br />
+            S24 / S24+ / S24 Ultra<br />
+            S25 / S25+ / S25 Ultra
+          </div>
+        </div>
+
+        <h3>Caminho A — Minute: solicite seu Starter Kit</h3>
+        <ol>
+          <li>Na página inicial da HUB, clique em <strong>Receba seu kit gratuitamente</strong>.</li>
+          <li>Na tela <strong>Comece em 3 passos</strong>, toque em <strong>Vamos lá!</strong>.</li>
+          <li>Selecione o local onde pretende gravar: <strong>Em casa</strong>, <strong>No trabalho</strong> ou <strong>Ambos</strong>, e toque em <strong>Continuar</strong>.</li>
+          <li>Quando solicitado, clique em <strong>Tirar foto</strong> com o celular que será utilizado nas gravações. Tire uma foto e permita o acesso à localização caso concorde.</li>
+          <li>Confira o modelo detectado pela plataforma. Se estiver correto, toque em <strong>Continuar</strong>; caso contrário, selecione <strong>Usar outra foto</strong>.</li>
+          <li>Será solicitado, preencha e confirme o seu endereço para envio do headstrap.</li>
+          <li>Ao concluir, confira sua posição na fila de espera e acompanhe as atualizações no e-mail cadastrado.</li>
+        </ol>
+        <p>
+          <strong>Suporte / compra opcional:</strong> você também pode pedir o Starter Kit grátis (sujeito à fila de espera) ou comprar suporte por conta própria na Shopee caso queira adiantar.
+        </p>
+
+        <h3>Caminho B — HUB Capture</h3>
+        <p>
+          Se o seu celular não faz parte da lista específica do Minute, confira a alternativa <strong>HUB Capture</strong>. O aplicativo possui compatibilidade mais ampla, sujeita aos requisitos do aparelho e da loja.
+        </p>
+        <p>
+          <strong>Use a mesma conta criada na HUB no Passo 1.</strong> Não utilize as credenciais exclusivas do Minute. Após instalar, entre e siga as instruções exibidas no aplicativo.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      @gabrielasilva.hub — Guia independente de orientação HUB.
+    </footer>
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = 'tab-' + btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const activePanel = document.getElementById(targetId);
+        if (activePanel) {
+          activePanel.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
